@@ -1,0 +1,38 @@
+﻿@model quanlysinhvien.Models.SinhVien
+
+<h2>Sua sinh vien</h2>
+<input type="hidden" asp-for="MaSinhVien" />
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label>Ho ten</label>
+        <input asp-for="HoTen" class="form-control" />
+        <span asp-validation-for="HoTen" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Email</label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>So dien thoai</label>
+        <input asp-for="SoDienThoai" class="form-control" />
+        <span asp-validation-for="SoDienThoai" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Lop</label>
+        <input asp-for="Lop" class="form-control" />
+        <span asp-validation-for="Lop" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Ngay sinh</label>
+        <input asp-for="NgaySinh" type="date" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Luu</button>
+    <a asp-action="Index" class="btn btn-secondary">Quay lai</a>
+</form>

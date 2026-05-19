@@ -1,0 +1,40 @@
+﻿@model IEnumerable<quanlysinhvien.Models.SinhVien>
+
+<h2>Danh sach sinh vien</h2>
+
+<form asp-action="Index" method="get" class="mb-3">
+    <input type="text" name="tuKhoa" class="form-control" placeholder="Nhap tu khoa tim kiem..." />
+    <button type="submit" class="btn btn-primary mt-2">Tim kiem</button>
+</form>
+
+<a asp-action="Create" class="btn btn-success mb-3">Them sinh vien</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Ho ten</th>
+            <th>Email</th>
+            <th>So dien thoai</th>
+            <th>Lop</th>
+            <th>Ngay sinh</th>
+            <th>Thao tac</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.HoTen</td>
+                <td>@item.Email</td>
+                <td>@item.SoDienThoai</td>
+                <td>@item.Lop</td>
+                <td>@item.NgaySinh.ToString("dd/MM/yyyy")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.MaSinhVien">Sua</a> |
+                    <a asp-action="Details" asp-route-id="@item.MaSinhVien">Chi tiet</a> |
+                    <a asp-action="Delete" asp-route-id="@item.MaSinhVien">Xoa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

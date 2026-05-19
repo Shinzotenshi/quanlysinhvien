@@ -1,0 +1,14 @@
+﻿@model quanlysinhvien.Models.SinhVien
+
+<h2>Chi tiet sinh vien</h2>
+
+<ul>
+    <li>Ho ten: @Model.HoTen</li>
+    <li>Email: @Model.Email</li>
+    <li>So dien thoai: @Model.SoDienThoai</li>
+    <li>Lop: @Model.Lop</li>
+    <li>Ngay sinh: @Model.NgaySinh.ToString("dd/MM/yyyy")</li>
+</ul>
+
+<a asp-action="Edit" asp-route-id="@Model.MaSinhVien" class="btn btn-warning">Sua</a>
+<a asp-action="Index" class="btn btn-secondary">Quay lai</a>

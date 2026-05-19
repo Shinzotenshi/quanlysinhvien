@@ -1,0 +1,17 @@
+﻿@model quanlysinhvien.Models.SinhVien
+
+<h2>Xoa sinh vien</h2>
+
+<p>Ban co chac muon xoa sinh vien nay?</p>
+
+<ul>
+    <li>Ho ten: @Model.HoTen</li>
+    <li>Email: @Model.Email</li>
+    <li>Lop: @Model.Lop</li>
+</ul>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="MaSinhVien" />
+    <button type="submit" class="btn btn-danger">Xoa</button>
+    <a asp-action="Index" class="btn btn-secondary">Huy</a>
+</form>
